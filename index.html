@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1616">
+<meta name="robots" content="noindex,nofollow">
+<title>陈德尧 Deyao Chen · 音乐与声音设计</title>
+<meta name="description" content="陈德尧的音乐作品集。试听田园游戏配乐、动作拟音、双耳混音与古典钢琴录音。">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101516;color:#f6f7f3;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--mint:#aee6cf;--sub:#adbab8;--line:#ffffff18;--glow:#29504a}
+body:before{content:"";position:absolute;inset:0 0 auto;height:670px;background:radial-gradient(ellipse at 21% 27%,var(--glow),transparent 65%);opacity:.63;z-index:-1}
+h1,h2,p{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center}button:hover,a:hover{color:var(--mint)}:focus-visible{outline:3px solid var(--mint);outline-offset:4px}svg{width:22px;height:22px;fill:currentColor;flex-shrink:0}
+header,main,footer{width:min(1110px,89%);margin:auto}header,footer,.flex,.controls,.credit,nav,.meta{display:flex;align-items:center}header,footer,.flex,.meta{justify-content:space-between}header{height:94px;border-bottom:1px solid var(--line)}
+.credit{gap:14px}.mark{width:42px;height:42px;color:var(--mint)}h1{font-weight:600;font-size:21px;line-height:1.25;letter-spacing:.05em}h1 span{font:500 15px/1.3 "Helvetica Neue",sans-serif;letter-spacing:.03em;margin-left:10px;color:#d3dfdb}
+.tag{font-size:13px;color:var(--sub);letter-spacing:.11em;margin-top:4px}
+nav{gap:26px;font-size:14px}nav a{display:flex;align-items:center;gap:7px}nav svg{width:16px;height:16px}
+.hero{padding:clamp(42px,5vw,70px) 0;display:grid;grid-template-columns:44% 1fr;gap:6%;align-items:center}
+.art{position:relative;aspect-ratio:1.34/1;width:100%;isolation:isolate}
+#cover{position:absolute;inset:0 auto 0 0;height:100%;width:auto;aspect-ratio:1;display:block;border-radius:5px;box-shadow:3px 12px 36px #0007,1px 0 1px #ffffff66}
+.vinyl{position:absolute;right:0;top:2%;height:96%;aspect-ratio:1;border-radius:100%;z-index:-1;background:radial-gradient(circle,#161918 0 2%,#f1bd79 2.3% 17%,#070809 17.4% 19%,transparent 19.2% 67%,#030504 67.6% 69%,#606767 69.4%,#060a0a 70%),repeating-radial-gradient(circle,#0004 0 1px,#ffffff0c 1px 2px,#0008 2px 3px),conic-gradient(#060809,#494c4b 13%,#141616 20%,#050607 30%,#313634 44%,#070809 52%,#454a49 63%,#070809 73%,#2e3233 89%,#060809);box-shadow:0 10px 26px #0007;animation:spin 14s linear infinite paused}
+.playing .vinyl{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
+#genre{color:var(--mint);font-size:14px;letter-spacing:.08em;display:flex;gap:10px;align-items:center}#genre:before{content:"";height:1px;width:27px;background:currentColor}
+#title{font-size:clamp(34px,4vw,56px);line-height:1.2;margin:15px 0 8px;letter-spacing:.015em;font-weight:650;text-wrap:balance}#desc{font-size:16px;color:#c3cecc;min-height:1.7em}
+#wave{height:58px;margin-top:31px;position:relative;display:flex;align-items:center;gap:1.6px;--pct:0%}
+#wave b{flex:1;border-radius:3px;background:#718480;min-width:0;pointer-events:none}
+#wave b.on{background:var(--mint)}#wave:after{position:absolute;content:"";height:100%;left:var(--pct);width:2px;background:var(--mint);pointer-events:none}
+#seek{opacity:0;position:absolute;inset:0;cursor:pointer;width:100%;margin:0;height:100%}#wave:focus-within{outline:1px solid var(--mint);outline-offset:5px}
+.meta,.time{font-variant-numeric:tabular-nums;font-size:13px;color:var(--sub)}.meta{margin-top:5px}
+.controls{gap:17px;margin-top:14px}.controls button{height:42px;width:36px}.controls #play{width:58px;height:58px;border-radius:50%;background:var(--mint);color:#102421}.controls #play:hover{background:#d1ffed}.controls #play svg{width:28px;height:28px}
+#loop[aria-pressed=true]{color:var(--mint);box-shadow:inset 0 -2px var(--mint)}
+#mute{margin-left:auto}#vol{width:85px;accent-color:var(--mint);height:4px;cursor:pointer;margin-left:-12px}
+#notice{color:#ffd2a2;font-size:14px}
+.catalog{padding:28px 0 8px;border-top:1px solid var(--line)}
+.catalog h2{font-size:23px;font-weight:600;letter-spacing:.05em}.catalog small{margin-left:10px;font-weight:400;font-size:14px;color:var(--sub)}
+#filters{display:flex;gap:8px}#filters button{color:#bec8c6;border-radius:30px;padding:7px 16px;font-size:14px;background:#ffffff07;white-space:nowrap}#filters button[aria-pressed=true]{color:#b9f6dd;background:#aee6cf22}
+#list{margin:21px 0 30px;display:grid}
+.row{justify-content:start;display:grid;width:100%;grid-template-columns:28px 54px 1fr 24% 54px 34px;gap:18px;text-align:left;padding:13px 16px;border-bottom:1px solid #ffffff0f;transition:background .15s}.row img{width:54px;border-radius:3px}.row:hover{background:#ffffff07}.row[aria-current=true]{background:#aee6cf0e;color:var(--mint)}.row .num,.type{color:var(--sub);font-size:14px}.row .num{text-align:center}.row .time{text-align:right;font-size:14px}.row .name{font-size:17px;font-weight:550}
+.row .en{display:block;font-size:13px;color:var(--sub);font-weight:400;letter-spacing:.03em}.row svg{width:18px;height:18px}.action{border:1px solid #ffffff38;border-radius:50%;width:32px;height:32px;display:grid;place-items:center}
+footer{padding:14px 0 48px;color:var(--sub);font-size:14px;gap:10px}dialog{max-width:min(500px,90vw);padding:34px;background:#1a2526;border:1px solid var(--line);border-radius:14px;color:white}dialog::backdrop{background:#000a}dialog p{color:#d3dcd9;margin-top:18px}dialog a{display:inline-block;color:var(--mint);margin:20px 16px 0 0;font-size:14px;border-bottom:1px solid}dialog button{width:34px;height:34px;font-size:25px}
+@media(max-width:850px){.hero{grid-template-columns:41% 1fr;gap:5%}#vol{width:59px}.controls{gap:9px}.row{gap:12px;grid-template-columns:24px 48px 1fr 18% 48px 32px}.row img{width:48px}.art{aspect-ratio:1.26}}
+@media(max-width:700px){header,main,footer{width:90%}header{height:76px}.mark{width:30px}.credit{gap:9px}h1{font-size:18px}h1 span{font-size:13px;margin-left:5px}.tag{font-size:12px;letter-spacing:.04em}nav{gap:14px}nav a svg{display:none}.hero{display:block;padding:27px 0 24px}.art{width:min(79%,355px);margin:0 auto 26px;aspect-ratio:1.34}#genre{font-size:13px}#title{font-size:32px;margin:8px 0}#desc{font-size:14px}#wave{height:42px;gap:1px;margin-top:20px}.controls{margin:6px auto 0;justify-content:space-between;max-width:340px}.controls #play{width:52px;height:52px}#mute{margin-left:0;order:-1}#vol{display:none}.catalog{padding-top:18px}.catalog>.flex{align-items:start;flex-direction:column;gap:12px}.catalog h2{font-size:20px}#filters{gap:6px;width:100%}#filters button{font-size:14px;padding:7px 11px}#list{margin-top:12px}.row{grid-template-columns:42px 1fr 41px 32px;gap:10px;padding:12px 6px}.row img{width:42px}.row .num,.type{display:none}.row .name{font-size:16px}.row .en{font-size:12px}.row .time{font-size:13px}footer{align-items:start;flex-direction:column;font-size:13px}}
+@media(max-width:390px){h1 span,.mark{display:none}#filters button{font-size:13px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.vinyl{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="credit"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17v6m6-13v20m6-25v30m6-23v16m6-20v24m6-18v12m6-8v4" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linecap="round"/></svg><div><h1>陈德尧 <span>Deyao Chen</span></h1><p class="tag">音乐制作 · 声音设计</p></div></div>
+<nav><button id="bio">关于我</button><a href="https://rcn11pd72ksn.feishu.cn/wiki/R1nqwrSqFiKoDTkgyn7c4wR7n4d" target="_blank" rel="noopener noreferrer">飞书作品集</a></nav></header>
+<main>
+<section class="hero" aria-label="播放器">
+<div class="art"><div class="vinyl"></div><img id="cover" alt=""></div>
+<div class="deck">
+<div aria-live="polite"><p id="genre"></p><h2 id="title"></h2><p id="desc"></p></div>
+<div id="wave"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="播放进度"></div>
+<div class="meta"><span id="now">0:00</span><span id="end"></span></div>
+<div class="controls"><button id="prev" aria-label="上一首"></button><button id="play" aria-label="播放"></button><button id="next" aria-label="下一首"></button><button id="loop" aria-pressed="false" aria-label="单曲循环"></button><button id="mute" aria-label="静音"></button><input type="range" id="vol" min="0" max="100" value="85" aria-label="音量"></div>
+<p id="notice" role="status"></p></div></section>
+<section class="catalog"><div class="flex"><h2>作品选集<small id="count"></small></h2><div id="filters" aria-label="作品分类"></div></div>
+<div id="list"></div></section>
+<audio id="audio" preload="metadata"></audio>
+</main>
+<footer><span>© Deyao Chen · 音乐与声音设计</span><button id="up">回到播放器</button></footer>
+<dialog id="about"><div class="flex"><h2>陈德尧 · Deyao Chen</h2><button id="close" aria-label="关闭">×</button></div>
+<p>我在英国约克大学学习音乐制作与音频文化，创作游戏配乐，也做拟音、录音和空间音频混音。</p>
+<p>在毕业项目里，我给同一片田野写了白天和夜晚两段音乐。可以先听这两首，再听「农场拟音」里的锄地、播种和伐木声。</p>
+<p>我用 Logic Pro 和 Pro Tools 做编曲与混音，也在 Wwise 中实践脚步材质切换、随机变体和速度控制。</p>
+<a href="https://www.bilibili.com/video/BV1M7Yr6UEuf/" target="_blank" rel="noreferrer">毕业项目视频 · 哔哩哔哩</a>
+<a href="https://c6.y.qq.com/base/fcgi-bin/u?__=r0lh4kSn95Ff" target="_blank" rel="noreferrer">最熟悉的声音 · QQ 音乐</a>
+<a href="https://163cn.tv/bcRQSpxD" target="_blank" rel="noreferrer">原创 House · 网易云音乐</a>
+</dialog>
+<script src="waves.js"></script>
+<script src="player.js"></script>
+</body></html>
